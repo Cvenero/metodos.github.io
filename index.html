@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MateBlock - Blog de Matemáticas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .post-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .post-category {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .post-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .post-content {
+            padding: 1.5rem;
+        }
+
+        .post-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: #667eea;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: #764ba2;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .modal h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .modal h3 {
+            color: #764ba2;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .formula {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-left: 4px solid #667eea;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .example {
+            background: #fff3cd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            color: #666;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Metodos Numericos</h1>
+            <p class="subtitle">Blog de matemáticas</p>
+        </header>
+
+        <div class="posts-grid">
+            <!-- Post 1: Matrices -->
+            <div class="post-card" onclick="openModal('modal1')">
+                <div class="post-header">
+                    <div class="post-category">Álgebra Lineal</div>
+                    <div class="post-title">Matrices: Fundamentos y Operaciones</div>
+                </div>
+                <div class="post-content">
+                    <p class="post-excerpt">
+                        Las matrices son arreglos rectangulares de números que tienen aplicaciones en física, ingeniería, computación y muchas otras áreas. Descubre cómo trabajar con ellas.
+                    </p>
+                    <a class="read-more">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- Post 2: Derivadas -->
+            <div class="post-card" onclick="openModal('modal2')">
+                <div class="post-header">
+                    <div class="post-category">Cálculo</div>
+                    <div class="post-title">Derivadas: La Tasa de Cambio Instantánea</div>
+                </div>
+                <div class="post-content">
+                    <p class="post-excerpt">
+                        La derivada es uno de los conceptos más importantes del cálculo. Aprende qué es, cómo calcularla y por qué es fundamental en matemáticas y ciencias.
+                    </p>
+                    <a class="read-more">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- Post 3: Sistemas de Ecuaciones -->
+            <div class="post-card" onclick="openModal('modal3')">
+                <div class="post-header">
+                    <div class="post-category">Álgebra</div>
+                    <div class="post-title">Sistemas de Ecuaciones Lineales</div>
+                </div>
+                <div class="post-content">
+                    <p class="post-excerpt">
+                        Los sistemas de ecuaciones nos permiten resolver problemas con múltiples incógnitas. Conoce los métodos de sustitución, igualación y eliminación.
+                    </p>
+                    <a class="read-more">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- Post 4: Números Racionales -->
+            <div class="post-card" onclick="openModal('modal4')">
+                <div class="post-header">
+                    <div class="post-category">Aritmética</div>
+                    <div class="post-title">Números Racionales: Fracciones y Decimales</div>
+                </div>
+                <div class="post-content">
+                    <p class="post-excerpt">
+                        Los números racionales son aquellos que pueden expresarse como el cociente de dos enteros. Entiende sus propiedades y cómo operar con ellos.
+                    </p>
+                    <a class="read-more">Leer más →</a>
+                </div>
+            </div>
+
+            <!-- Post 5: Álgebra -->
+            <div class="post-card" onclick="openModal('modal5')">
+                <div class="post-header">
+                    <div class="post-category">Fundamentos</div>
+                    <div class="post-title">Álgebra Básica: Variables y Expresiones</div>
+                </div>
+                <div class="post-content">
+                    <p class="post-excerpt">
+                        El álgebra es el lenguaje de las matemáticas. Aprende a trabajar con variables, simplificar expresiones y resolver ecuaciones básicas.
+                    </p>
+                    <a class="read-more">Leer más →</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 MateBlock - Blog de Matemáticas | Creado para aprender y enseñar</p>
+        </footer>
+    </div>
+
+    <!-- Modal 1: Matrices -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal1')">&times;</span>
+            <h2>Matrices: Fundamentos y Operaciones</h2>
+            
+            <h3>¿Qué es una matriz?</h3>
+            <p>Una matriz es un arreglo rectangular de números organizados en filas y columnas. Se representa generalmente con letras mayúsculas y sus elementos se indican con subíndices.</p>
+            
+            <div class="formula">
+A = [a₁₁  a₁₂  a₁₃]
+    [a₂₁  a₂₂  a₂₃]
+            </div>
+
+            <h3>Operaciones básicas</h3>
+            <p><strong>Suma de matrices:</strong> Se suman los elementos correspondientes de cada matriz. Solo se pueden sumar matrices del mismo tamaño.</p>
+            
+            <div class="example">
+                <strong>Ejemplo:</strong><br>
+                A = [1  2]    B = [5  6]<br>
+                    [3  4]        [7  8]<br><br>
+                A + B = [6   8]<br>
+                        [10  12]
+            </div>
+
+            <p><strong>Multiplicación por un escalar:</strong> Se multiplica cada elemento de la matriz por el número escalar.</p>
+
+            <h3>Aplicaciones</h3>
+            <p>Las matrices se utilizan en: gráficos por computadora, sistemas de ecuaciones lineales, teoría de redes, física cuántica, estadística y machine learning.</p>
+        </div>
+    </div>
+
+    <!-- Modal 2: Derivadas -->
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal2')">&times;</span>
+            <h2>Derivadas: La Tasa de Cambio Instantánea</h2>
+            
+            <h3>Concepto de derivada</h3>
+            <p>La derivada de una función representa la tasa de cambio instantánea de esa función en un punto. Geométricamente, es la pendiente de la recta tangente a la curva en ese punto.</p>
+            
+            <div class="formula">
+f'(x) = lim[h→0] (f(x+h) - f(x)) / h
+            </div>
+
+            <h3>Reglas básicas de derivación</h3>
+            <p><strong>Regla de la potencia:</strong> d/dx[xⁿ] = n·xⁿ⁻¹</p>
+            <p><strong>Regla de la suma:</strong> d/dx[f(x) + g(x)] = f'(x) + g'(x)</p>
+            <p><strong>Regla del producto:</strong> d/dx[f(x)·g(x)] = f'(x)·g(x) + f(x)·g'(x)</p>
+            
+            <div class="example">
+                <strong>Ejemplo:</strong><br>
+                Si f(x) = 3x² + 2x + 1<br>
+                Entonces f'(x) = 6x + 2
+            </div>
+
+            <h3>Aplicaciones</h3>
+            <p>Las derivadas se usan para: calcular velocidades y aceleraciones, encontrar máximos y mínimos de funciones, optimización en economía y ingeniería, y análisis de tasas de cambio en cualquier proceso.</p>
+        </div>
+    </div>
+
+    <!-- Modal 3: Sistemas de Ecuaciones -->
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal3')">&times;</span>
+            <h2>Sistemas de Ecuaciones Lineales</h2>
+            
+            <h3>¿Qué es un sistema de ecuaciones?</h3>
+            <p>Un sistema de ecuaciones es un conjunto de dos o más ecuaciones con las mismas variables. La solución es el conjunto de valores que satisface todas las ecuaciones simultáneamente.</p>
+            
+            <div class="formula">
+2x + y = 7
+x - y = 2
+            </div>
+
+            <h3>Métodos de solución</h3>
+            
+            <p><strong>1. Método de sustitución:</strong> Se despeja una variable en una ecuación y se sustituye en la otra.</p>
+            
+            <p><strong>2. Método de igualación:</strong> Se despeja la misma variable en ambas ecuaciones y se igualan las expresiones.</p>
+            
+            <p><strong>3. Método de eliminación:</strong> Se multiplican las ecuaciones para que al sumarlas o restarlas, una variable se elimine.</p>
+            
+            <div class="example">
+                <strong>Ejemplo (método de sustitución):</strong><br>
+                2x + y = 7  →  y = 7 - 2x<br>
+                x - y = 2   →  x - (7 - 2x) = 2<br>
+                            →  3x = 9<br>
+                            →  x = 3, y = 1
+            </div>
+
+            <h3>Tipos de soluciones</h3>
+            <p>Un sistema puede tener: una solución única, infinitas soluciones (ecuaciones dependientes), o ninguna solución (ecuaciones inconsistentes).</p>
+        </div>
+    </div>
+
+    <!-- Modal 4: Números Racionales -->
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal4')">&times;</span>
+            <h2>Números Racionales: Fracciones y Decimales</h2>
+            
+            <h3>Definición</h3>
+            <p>Un número racional es cualquier número que puede expresarse como el cociente de dos números enteros, donde el denominador no es cero.</p>
+            
+            <div class="formula">
+Q = {a/b : a, b ∈ Z, b ≠ 0}
+            </div>
+
+            <h3>Características</h3>
+            <p>Los números racionales incluyen: números enteros (5 = 5/1), fracciones propias (2/3), fracciones impropias (7/4), y números mixtos (1½).</p>
+
+            <h3>Operaciones con fracciones</h3>
+            
+            <p><strong>Suma y resta:</strong> Se necesita un común denominador.</p>
+            <div class="example">
+                1/4 + 2/3 = 3/12 + 8/12 = 11/12
+            </div>
+
+            <p><strong>Multiplicación:</strong> Se multiplican numeradores y denominadores.</p>
+            <div class="example">
+                2/3 × 3/4 = 6/12 = 1/2
+            </div>
+
+            <p><strong>División:</strong> Se multiplica por el recíproco.</p>
+            <div class="example">
+                2/3 ÷ 3/4 = 2/3 × 4/3 = 8/9
+            </div>
+
+            <h3>Representación decimal</h3>
+            <p>Todo número racional puede expresarse como un decimal finito o periódico. Por ejemplo: 1/4 = 0.25 (finito), 1/3 = 0.333... (periódico).</p>
+        </div>
+    </div>
+
+    <!-- Modal 5: Álgebra -->
+    <div id="modal5" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal5')">&times;</span>
+            <h2>Álgebra Básica: Variables y Expresiones</h2>
+            
+            <h3>¿Qué es el álgebra?</h3>
+            <p>El álgebra es la rama de las matemáticas que usa letras y símbolos para representar números y cantidades en fórmulas y ecuaciones. Es el lenguaje que nos permite generalizar y resolver problemas matemáticos.</p>
+
+            <h3>Variables y constantes</h3>
+            <p><strong>Variable:</strong> Un símbolo (generalmente una letra) que representa un valor desconocido o que puede variar. Ejemplo: x, y, z.</p>
+            <p><strong>Constante:</strong> Un valor que no cambia. Ejemplo: 5, π, -3.</p>
+
+            <h3>Expresiones algebraicas</h3>
+            <p>Una expresión algebraica combina variables, constantes y operaciones matemáticas.</p>
+            
+            <div class="example">
+                <strong>Ejemplos:</strong><br>
+                • 3x + 5<br>
+                • 2x² - 4x + 7<br>
+                • (a + b)/2
+            </div>
+
+            <h3>Simplificación de expresiones</h3>
+            <p><strong>Términos semejantes:</strong> Se pueden combinar términos que tienen las mismas variables con los mismos exponentes.</p>
+            
+            <div class="example">
+                3x + 5x - 2x = 6x<br>
+                4x² + 2x - x² + 3x = 3x² + 5x
+            </div>
+
+            <h3>Ecuaciones básicas</h3>
+            <p>Una ecuación es una igualdad entre dos expresiones. Resolver una ecuación significa encontrar el valor de la variable que hace verdadera la igualdad.</p>
+            
+            <div class="example">
+                <strong>Ejemplo:</strong><br>
+                2x + 3 = 11<br>
+                2x = 8<br>
+                x = 4
+            </div>
+
+            <h3>Aplicaciones</h3>
+            <p>El álgebra se usa en: ciencia, ingeniería, economía, programación, y prácticamente cualquier campo que requiera modelar situaciones con fórmulas matemáticas.</p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Cerrar modal con tecla ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
